@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  /* Swiss Archival Exam Folio Palette */
+  --bg-paper: #f4f1ea;
+  --bg-plate: #ffffff;
+  --bg-well: #ece7dc;
+  --bg-well-deep: #e2dcd0;
+
+  --ink-primary: #111214;
+  --ink-secondary: #484b52;
+  --ink-muted: #70747d;
+
+  --accent-cobalt: #1847e8;
+  --accent-cobalt-soft: rgba(24, 71, 232, 0.08);
+  --accent-vermilion: #c93b1e;
+  --accent-vermilion-soft: rgba(201, 59, 30, 0.09);
+  --accent-emerald: #157f4d;
+  --accent-emerald-soft: rgba(21, 127, 77, 0.09);
+
+  --hairline: rgba(17, 18, 20, 0.11);
+  --hairline-strong: rgba(17, 18, 20, 0.24);
+
+  /* Motion Verbs & Custom Easing (never linear) */
+  --ease-unfold: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-paper: var(--bg-paper);
+  --color-plate: var(--bg-plate);
+  --color-well: var(--bg-well);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-cobalt: var(--accent-cobalt);
+  --color-vermilion: var(--accent-vermilion);
+  --color-emerald-seal: var(--accent-emerald);
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Monumental display typography */
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* KaTeX exam-paper fidelity */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex-display > .katex {
+  font-size: 1.12em;
+}
+
+/* Signature Moment: Zero-Spoiler Below-Card Unfold */
+.unfold-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-unfold),
+    opacity 200ms var(--ease-unfold);
+}
+
+.unfold-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.unfold-inner {
+  overflow: hidden;
+  transform: translateY(-6px);
+  transition: transform 260ms var(--ease-unfold);
+}
+
+.unfold-grid[data-open="true"] .unfold-inner {
+  transform: translateY(0);
+}
+
+/* Smooth interactive pulse transitions */
+.snap-transition {
+  transition-timing-function: var(--ease-snap);
+  transition-duration: 180ms;
+}
+
+/* Off-screen rendering & layout isolation for 60fps unfold on 30-40 Q sheets */
+.question-plate-perf {
+  content-visibility: auto;
+  contain: layout style;
+  contain-intrinsic-size: auto 340px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .unfold-grid,
+  .unfold-inner,
+  .snap-transition {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+/* Subtle archival scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 18, 20, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 18, 20, 0.35);
+}
